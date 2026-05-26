@@ -1,0 +1,33 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('transaksis', function (Blueprint $table) {
+            $table->id();
+            $table->string('plat_nomor');
+            $table->foreignId('kendaraan_id')->constrained('kendaraans');
+            $table->foreignId('area_id')->constrained('area_parkirs');
+            $table->dateTime('jam_masuk');
+            $table->dateTime('jam_keluar')->nullable();
+            $table->integer('total_bayar')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('transaksis');
+    }
+};
